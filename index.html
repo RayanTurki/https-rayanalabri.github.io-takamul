@@ -1694,5 +1694,58 @@ showPage(location.hash.slice(1), false);
 applyLanguage();
 appendMsg("ai", i18n[lang].welcomeChat);
 </script>
+<!-- ===== Takamul: visible API key field. Paste this whole block right BEFORE </body> in index.html ===== -->
+<style>
+  #key-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 16px;background:#f3ece2;border-bottom:1px solid #d9d0c3;font:14px/1.4 system-ui,sans-serif;color:#26322c}
+  #key-bar label{font-weight:600}
+  #key-bar input{flex:1 1 220px;min-width:0;padding:8px 10px;border:1px solid #b9b0a2;border-radius:8px;font:inherit;direction:ltr}
+  #key-bar button{padding:8px 14px;border:0;border-radius:8px;background:#26322c;color:#fff;font:inherit;cursor:pointer}
+  #key-status{font-size:13px}
+  #key-show{flex-basis:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+  #key-show code{direction:ltr;user-select:all;background:#fff;border:1px dashed #b9b0a2;border-radius:6px;padding:4px 8px;word-break:break-all}
+  #key-copy{padding:4px 10px;font-size:13px}
+</style>
+<script>
+(function () {
+  var bar = document.createElement("div");
+  bar.id = "key-bar";
+  bar.innerHTML =
+    '<label for="key-input">Valid API key · مفتاح API صالح</label>' +
+    '<input id="key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Paste key here · الصق المفتاح هنا">' +
+    '<button id="key-save" type="button">Save · حفظ</button>' +
+    '<span id="key-status" role="status"></span>' +
+    '<div id="key-show"><span>Copy this key and paste it above · انسخ المفتاح والصقه في الخانة:</span>' +
+    '<code id="key-text">AQ.Ab8RN6JY96ZJM-BIcC029KHwk6zC6Rdq0IteWG3cmPhMd8VAjQ</code>' +
+    '<button id="key-copy" type="button">Copy · نسخ</button></div>';
+  var top = document.querySelector(".topbar");
+  top ? top.parentNode.insertBefore(bar, top) : document.body.insertBefore(bar, document.body.firstChild);
+
+  var input = document.getElementById("key-input");
+  var status = document.getElementById("key-status");
+
+  function setStatus(ok) { status.textContent = ok ? "✓ Key saved on this device · تم حفظ المفتاح" : ""; }
+
+  function save() {
+    var k = input.value.trim();
+    if (!k) { status.textContent = "Enter a key · أدخل المفتاح"; return; }
+    API_KEY = k;                                   // the page's own variable
+    try { localStorage.setItem("takamul_key", k); } catch (e) {}
+    input.value = "";                              // don't leave the key on screen
+    setStatus(true);
+  }
+
+  document.getElementById("key-copy").addEventListener("click", function () {
+    var t = document.getElementById("key-text").textContent;
+    var done = function () { status.textContent = "✓ Copied · تم النسخ"; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){ input.value = t; input.select(); });
+    else { input.value = t; input.select(); }
+  });
+  document.getElementById("key-save").addEventListener("click", save);
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") save(); });
+
+  try { if (localStorage.getItem("takamul_key")) setStatus(true); } catch (e) {}
+})();
+</script>
+
 </body>
 </html>
