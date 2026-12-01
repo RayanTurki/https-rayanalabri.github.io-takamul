@@ -566,6 +566,37 @@ html[dir="ltr"] .summary-box {
 .tab.active .tab-n{background:rgba(255,255,255,.25);color:#fff}
 @media (max-width:560px){.tabs{gap:6px;padding:8px 8px}.tab{padding:8px 11px;font-size:14px;gap:6px}.tab-n:not(#tab-week-n){display:none}}
 .tab:focus-visible{outline:2px solid var(--mauve);outline-offset:2px}
+[hidden]{display:none !important}
+.goldbtn{background:#7D5E08;color:#fff}
+.tier-switch{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:0 0 12px;font-size:13px;font-weight:700;color:var(--muted)}
+.tier-switch button{border:1px solid var(--line);background:var(--surface);color:var(--head);border-radius:999px;padding:5px 14px;font:inherit;cursor:pointer}
+.tier-switch button.active{background:var(--sage-dark);border-color:var(--sage-dark);color:#fff}
+.tier-switch button[data-t="Pro"].active{background:#7D5E08;border-color:#7D5E08}
+.plan-quota,.chat-quota{display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:800;background:var(--sage-t);color:var(--sage-dark)}
+.actions + .plan-quota{margin:10px 0 0}
+.plan-quota.pro,.chat-quota.pro{background:var(--gold-t);color:#7D5E08}
+.plan-quota.empty,.chat-quota.empty{background:var(--clay-t);color:#8A4530}
+.lock-box{background:var(--gold-t);border:1px dashed var(--gold);border-radius:14px;padding:14px;margin-bottom:14px;font-weight:700;color:#5E4706;font-size:14px}
+.lock-box button{margin-inline-start:6px}
+.partner-lock{display:block;width:100%;text-align:start;margin:4px 0 8px;padding:9px 12px;border:1px solid var(--gold);border-radius:10px;background:var(--gold-t);color:#5E4706;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.partner-lock small{font-weight:600;opacity:.85}
+.partner-open{margin:4px 0 8px;padding:8px 12px;border:1px solid var(--gold);border-radius:10px;background:var(--gold-t);color:#5E4706;font-size:13px;font-weight:800}
+.partner-open code{font-size:14px;background:#fff;padding:2px 8px;border-radius:6px;user-select:all;display:inline-block}
+.partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.partner-card{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface-alt)}
+.partner-card.open{border:2px solid var(--gold);background:#fff}
+.week-summary{background:var(--surface-alt);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;text-align:center}
+.sum-grid div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 4px}
+.sum-grid b{display:block;font-size:20px;color:var(--head)}
+.sum-grid span{font-size:11.5px;color:var(--muted)}
+@media (max-width:480px){.sum-grid{grid-template-columns:repeat(2,1fr)}}
+.manual-box{border:1px dashed var(--sage);border-radius:14px;padding:12px;margin-bottom:12px}
+.manual-box .field{min-width:0}
+.manual-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px}
+@media (max-width:620px){.manual-grid{grid-template-columns:1fr 1fr}}
+.when{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.when select,.when input{width:auto;padding:4px 8px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -597,6 +628,7 @@ html[dir="ltr"] .summary-box {
 </nav>
 
 <main class="wrap">
+  <div class="tier-switch" id="tier-switch" hidden><span id="t-switch">باقتك:</span><button type="button" data-t="Free">Free</button><button type="button" data-t="Plus">Plus</button><button type="button" data-t="Pro">Pro</button></div>
   <div class="hero" data-page="profile">
     <div class="hero-content">
       <h1 id="t-hero-h">أسبوعك الصحي وجدولك اليومي، مخصص حسب موقعك في الشرقية والرياض</h1>
@@ -611,15 +643,15 @@ html[dir="ltr"] .summary-box {
   <div class="tier-bar" data-page="profile" role="radiogroup" aria-label="Subscription Tiers">
     <div class="tier-card" data-tier="Free">
       <div class="tier-head"><span id="tier-free-n">الباقة الأساسية (Free)</span><span class="tier-price" id="tier-free-p">0 ر.س / شهر</span></div>
-      <div class="tier-desc" id="tier-free-d">تتبع أساسي للروتين اليومي وإدخال يدوي للمؤشرات الحيوية.</div>
+      <div class="tier-desc" id="tier-free-d">تتبع يدوي لنشاطك وملخص أسبوعي أساسي، بدون ذكاء اصطناعي.</div>
     </div>
     <div class="tier-card active" data-tier="Plus">
       <div class="tier-head"><span id="tier-plus-n">باقة بلس (Plus)</span><span class="tier-price" id="tier-plus-p">39 ر.س / شهر</span></div>
-      <div class="tier-desc" id="tier-plus-d">توجيه ذكي بالذكاء الاصطناعي للحصص الرياضية والتغذية مع تأكيد المستخدم.</div>
+      <div class="tier-desc" id="tier-plus-d">خطة ذكية (3 تحديثات أسبوعياً) ومدرب تكامل (5 رسائل يومياً) مع تأكيدك لكل تغيير.</div>
     </div>
     <div class="tier-card" data-tier="Pro">
       <div class="tier-head"><span id="tier-pro-n">باقة برو (Pro)</span><span class="tier-price" id="tier-pro-p">119 ر.س / شهر</span></div>
-      <div class="tier-desc" id="tier-pro-d">جميع مزايا Plus + ربط مقترح مع حصص الأندية بالشرقية والرياض (Fitness Time / 1Pass) ووجبات (Calo).</div>
+      <div class="tier-desc" id="tier-pro-d">تحديثات ومحادثات غير محدودة، عروض شركاء مقترحة (Fitness Time / 1Pass / Calo)، مراجع مخصصة وتصدير لتقويم الجوال.</div>
     </div>
   </div>
 
@@ -698,6 +730,7 @@ html[dir="ltr"] .summary-box {
           <button class="primary" id="btn-generate" type="button">✨ توليد الحصص والتغذية والجدول اليومي</button>
           <button class="ghost" id="btn-demo" type="button">تعبئة بيانات تجريبية</button>
         </div>
+        <div class="plan-quota" hidden></div>
 
         <p class="note" id="t-disclaimer">تنويه: يستند المساعد إلى مراجع علمية معتمدة لأغراض التثقيف ونمط الحياة الصحي فقط، ولا تُنفذ أي حجوزات إلا بعد موافقتك.</p>
       </section>
@@ -708,6 +741,8 @@ html[dir="ltr"] .summary-box {
           <span id="t-kb-title">📚 قاعدة البيانات الطبية والعلمية المعتمدة</span>
           <button class="bluebtn mini" id="btn-add-book" type="button">+ إضافة مرجع</button>
         </h2>
+        <p class="note" style="margin-top:0;font-weight:700" id="refs-mode"></p>
+        <div class="lock-box" id="refs-lock" hidden></div>
         <p class="note" style="margin-top:0" id="t-kb-sub">يعتمد وكيل الذكاء الاصطناعي حصرياً على هذه الكتب والأدلة المفعّلة عند بناء توصياتك:</p>
         <div class="kb-list" id="kb-list"></div>
       </section>
@@ -716,11 +751,13 @@ html[dir="ltr"] .summary-box {
     <!-- Right Column: Separate Sections for Classes/Venues, Nutrition/Recovery, Daily Timeline, Approved & Chat -->
     <div class="stack">
       <div data-page="plan" class="actions" style="margin:0 0 14px"><button class="ghost" id="go-profile" data-go="profile" type="button">تعديل بياناتي</button></div>
+      <div data-page="plan"><div class="plan-quota" hidden></div></div>
       <div data-page="plan" id="plan-error" class="err" hidden></div>
       <div data-page="plan" id="plan-summary"></div>
+      <div data-page="plan"><div class="lock-box" id="plan-lock" hidden></div></div>
 
       <!-- SECTION A: Fitness Classes & Local Venues (INDEPENDENT RESPONSE) -->
-      <section class="card" data-page="plan">
+      <section class="card" data-page="plan" data-ai>
         <h2>
           <span id="t-sec-classes">🏋️ 2. الحصص الرياضية وأماكنها القريبة منك</span>
           <button class="sagebtn mini" id="btn-only-classes" type="button">🔄 تحديث الحصص فقط</button>
@@ -730,7 +767,7 @@ html[dir="ltr"] .summary-box {
       </section>
 
       <!-- SECTION B: Nutrition & Recovery Plan (INDEPENDENT RESPONSE) -->
-      <section class="card" data-page="plan">
+      <section class="card" data-page="plan" data-ai>
         <h2>
           <span id="t-sec-nutrition">🥗 3. خطة التغذية والاستشفاء (مبنية على المراجع)</span>
           <button class="mauvebtn mini" id="btn-only-nutrition" type="button">🔄 تحديث التغذية فقط</button>
@@ -740,7 +777,7 @@ html[dir="ltr"] .summary-box {
       </section>
 
       <!-- SECTION C: Daily Hour-by-Hour Schedule -->
-      <section class="card" data-page="plan">
+      <section class="card" data-page="plan" data-ai>
         <h2>
           <span id="t-daily-title">🗓️ 4. ترتيب الجدول اليومي المقترح (ساعة بساعة)</span>
           <button class="ghost mini" id="btn-regen-day" type="button">🔄 إعادة ترتيب اليوم</button>
@@ -748,6 +785,13 @@ html[dir="ltr"] .summary-box {
         <div class="timeline" id="daily-timeline">
           <p class="note" id="t-empty-day">سيظهر هنا جدولك اليومي المرتب بالساعة حول دوامك وتنقلاتك في مدينتك.</p>
         </div>
+      </section>
+
+      <!-- Partner offers (hidden on Free, locked on Plus, open on Pro) -->
+      <section class="card" data-page="plan" id="partners-card" hidden>
+        <h2><span id="t-partners"></span><span class="badge" id="partners-badge"></span></h2>
+        <div class="partner-grid" id="partners-list"></div>
+        <p class="note" id="t-partners-note"></p>
       </section>
 
       <!-- SECTION D: Approved Schedule -->
@@ -759,12 +803,29 @@ html[dir="ltr"] .summary-box {
             <span class="badge" id="approved-count">0</span>
           </div>
         </h2>
-        <div id="week-list"><p class="note" id="t-empty-week">لم يتم اعتماد أي حصة أو وجبة بعد. اضغط "اعتماد" لإضافتها هنا.</p></div>
+        <div class="week-summary" id="week-summary"></div>
+        <div class="manual-box">
+          <strong id="t-manual"></strong>
+          <div class="manual-grid" style="margin-top:8px">
+            <div class="field"><label for="m-title" id="l-m-title"></label><input id="m-title" type="text" maxlength="80"></div>
+            <div class="field"><label for="m-type" id="l-m-type"></label><select id="m-type"></select></div>
+            <div class="field"><label for="m-day" id="l-m-day"></label><select id="m-day"></select></div>
+            <div class="field"><label for="m-time" id="l-m-time"></label><input id="m-time" type="time" value="18:00"></div>
+          </div>
+          <button class="sagebtn mini" id="m-add" type="button"></button>
+        </div>
+        <div id="week-list"></div>
+        <p class="note" id="week-hidden" hidden></p>
+        <div class="actions"><button class="ghost mini" id="btn-ics" type="button"></button></div>
+        <p class="note" id="ics-note"></p>
       </section>
 
       <!-- SECTION E: Live AI Coach -->
       <section class="card" data-page="coach">
         <h2><span id="t-s4">6. اسأل مدرب تكامل الذكي (AI Coach)</span><span class="badge badge-blue">مبني على المراجع</span></h2>
+        <div class="lock-box" id="coach-lock" hidden></div>
+        <div id="coach-body">
+        <div class="chat-quota" id="chat-quota" hidden></div>
         <div class="chips" id="quick-chips">
           <button class="chip" type="button" data-q="وش أفضل أندية أو حصص جماعية قريبة من موقعي؟">أندية قريبة من موقعي؟</button>
           <button class="chip" type="button" data-q="وش يقول مرجع النوم (Why We Sleep) عن تحسين نومي؟">نصيحة من كتاب النوم؟</button>
@@ -775,9 +836,13 @@ html[dir="ltr"] .summary-box {
           <input id="chat-input" type="text" placeholder="اسأل عن أماكن التمرين في الشرقية والرياض أو عن التغذية...">
           <button class="primary" id="btn-send" type="button">إرسال</button>
         </div>
+        <div class="lock-box" id="chat-limit" hidden style="margin:10px 0 0"></div>
+        </div>
       </section>
     </div>
   </div>
+
+  <div data-page="profile" style="text-align:center;margin:0 0 14px"><button class="ghost mini" id="btn-reset" type="button">↺ إعادة ضبط العرض التجريبي</button></div>
 
   <footer class="footer">
     <div class="footer-brand">
@@ -813,7 +878,7 @@ html[dir="ltr"] .summary-box {
 
 <script>
 // ضع رابط الـ Cloudflare Worker هنا ليفتح الذكاء الاصطناعي لكل الزوار تلقائياً بدون الحاجة لأي مفتاح:
-const PROXY_URL = "https://takamul-ai.8m8489y878.workers.dev";
+const PROXY_URL = "https://takamul-ai.YOUR-SUBDOMAIN.workers.dev";
 const HAS_PUBLIC_PROXY = PROXY_URL && !PROXY_URL.includes("YOUR-SUBDOMAIN");
 
 let API_KEY = "";
@@ -882,17 +947,30 @@ const DEFAULT_BOOKS = [
   }
 ];
 
-function getBooks() {
-  try {
-    const saved = localStorage.getItem("takamul_trusted_books");
-    return saved ? JSON.parse(saved) : DEFAULT_BOOKS;
-  } catch (e) {
-    return DEFAULT_BOOKS;
+const memStore = {};
+const store = {
+  get(key, fallback) {
+    try { const v = localStorage.getItem(key); if (v !== null) return JSON.parse(v); } catch (e) {}
+    return key in memStore ? JSON.parse(memStore[key]) : fallback;
+  },
+  set(key, value) {
+    memStore[key] = JSON.stringify(value);
+    try { localStorage.setItem(key, memStore[key]); } catch (e) {}
+  },
+  del(key) {
+    delete memStore[key];
+    try { localStorage.removeItem(key); } catch (e) {}
   }
+};
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function getBooks() {
+  const saved = store.get("takamul_trusted_books", null);
+  return Array.isArray(saved) ? saved : DEFAULT_BOOKS.map(b => ({ ...b }));
 }
 
 function saveBooks(books) {
-  localStorage.setItem("takamul_trusted_books", JSON.stringify(books));
+  store.set("takamul_trusted_books", books);
 }
 
 const $ = (id) => document.getElementById(id);
@@ -1031,19 +1109,24 @@ function renderBooks() {
   const box = $("kb-list");
   box.innerHTML = "";
   books.forEach((b, idx) => {
+    const core = CORE_BOOK_IDS.includes(b.id);
+    const usable = core || isPro(); // custom references only apply on Pro
+    const canToggle = isPro() || (isPlus() && core);
+    const on = b.active && usable;
     const div = document.createElement("div");
-    div.className = `kb-card ${b.active ? "active-kb" : ""}`;
+    div.className = `kb-card ${on ? "active-kb" : ""}`;
     div.innerHTML = `
       <div style="flex:1">
-        <div class="kb-title">📖 ${b.title}</div>
-        <div class="kb-meta">${b.author}</div>
-        <div class="kb-summary">${b.rule}</div>
+        <div class="kb-title">📖 ${esc(b.title)}</div>
+        <div class="kb-meta">${esc(b.author)}</div>
+        <div class="kb-summary">${esc(b.rule)}</div>
       </div>
-      <button class="${b.active ? "bluebtn" : "ghost"} mini" type="button">
-        ${b.active ? t.activeBadge : t.inactiveBadge}
+      <button class="${on ? "bluebtn" : "ghost"} mini" type="button" ${canToggle ? "" : "disabled"}>
+        ${!usable ? "🔒 Pro" : on ? t.activeBadge : t.inactiveBadge}
       </button>
     `;
     div.querySelector("button").onclick = () => {
+      if (!canToggle) return;
       books[idx].active = !books[idx].active;
       saveBooks(books);
       renderBooks();
@@ -1067,24 +1150,20 @@ function renderClasses() {
     div.innerHTML = `
       <div class="ico">🏋️</div>
       <div style="flex:1">
-        <div class="item-title">${item.title}</div>
-        <p class="item-detail">${item.detail}</p>
+        <div class="item-title">${esc(item.title)}</div>
+        <p class="item-detail">${esc(item.detail)}</p>
         <div>
-          ${item.venue ? `<span class="loc-tag">📍 ${item.venue}</span>` : ""}
-          ${item.scheduleTime ? `<span class="ref-tag">⏰ ${item.scheduleTime}</span>` : ""}
-          ${item.partner ? `<span class="partner-tag">🤝 ${item.partner}</span>` : ""}
+          ${item.venue ? `<span class="loc-tag">📍 ${esc(item.venue)}</span>` : ""}
+          ${item.scheduleTime ? `<span class="ref-tag">⏰ ${esc(item.scheduleTime)}</span>` : ""}
         </div>
+        ${partnerBlock(item)}
         <button class="sagebtn mini" data-act="approve">${t.approve}</button>
         <button class="ghost mini" data-act="skip" style="margin-inline-start:6px">${t.skip}</button>
       </div>
     `;
     div.querySelector('[data-act="approve"]').onclick = () => {
       const picked = pendingClasses.splice(idx, 1)[0];
-      approvedSchedule.push({
-        title: picked.title,
-        detail: `${picked.detail} ${picked.venue ? "(" + picked.venue + ")" : ""}`,
-        tag: picked.scheduleTime || picked.venue || ""
-      });
+      approveClass(picked, idx);
       renderClasses();
       renderWeek();
     };
@@ -1092,6 +1171,7 @@ function renderClasses() {
       pendingClasses.splice(idx, 1);
       renderClasses();
     };
+    bindUpgrades(div);
     box.appendChild(div);
   });
 }
@@ -1112,23 +1192,19 @@ function renderNutrition() {
     div.innerHTML = `
       <div class="ico">${icons[item.type] || "🥗"}</div>
       <div style="flex:1">
-        <div class="item-title">${item.title}</div>
-        <p class="item-detail">${item.detail}</p>
+        <div class="item-title">${esc(item.title)}</div>
+        <p class="item-detail">${esc(item.detail)}</p>
         <div>
-          ${item.reference ? `<span class="ref-tag">📚 ${item.reference}</span>` : ""}
-          ${item.partner ? `<span class="partner-tag">🤝 ${item.partner}</span>` : ""}
+          ${item.reference ? `<span class="ref-tag">📚 ${esc(item.reference)}</span>` : ""}
         </div>
+        ${partnerBlock(item)}
         <button class="sagebtn mini" data-act="approve">${t.approve}</button>
         <button class="ghost mini" data-act="skip" style="margin-inline-start:6px">${t.skip}</button>
       </div>
     `;
     div.querySelector('[data-act="approve"]').onclick = () => {
       const picked = pendingNutrition.splice(idx, 1)[0];
-      approvedSchedule.push({
-        title: picked.title,
-        detail: picked.detail,
-        tag: picked.reference || ""
-      });
+      approveNutrition(picked, idx);
       renderNutrition();
       renderWeek();
     };
@@ -1136,6 +1212,7 @@ function renderNutrition() {
       pendingNutrition.splice(idx, 1);
       renderNutrition();
     };
+    bindUpgrades(div);
     box.appendChild(div);
   });
 }
@@ -1152,10 +1229,10 @@ function renderDailyTimeline() {
     const div = document.createElement("div");
     div.className = "slot";
     div.innerHTML = `
-      <div class="slot-time">${s.time}</div>
+      <div class="slot-time">${esc(s.time)}</div>
       <div class="slot-body">
-        <strong>${s.activity} <span class="slot-cat">${s.category}</span></strong>
-        <span>${s.note}</span>
+        <strong>${esc(s.activity)} <span class="slot-cat">${esc(s.category)}</span></strong>
+        <span>${esc(s.note)}</span>
       </div>
     `;
     box.appendChild(div);
@@ -1165,46 +1242,54 @@ function renderDailyTimeline() {
 function renderWeek() {
   const t = i18n[lang];
   const box = $("week-list");
-  $("approved-count").textContent = approvedSchedule.length;
+  store.set("takamul_week", approvedSchedule);
+  const items = visibleWeek().slice().sort((a, b) => a.day - b.day || a.time.localeCompare(b.time));
+  const hidden = approvedSchedule.length - items.length;
+  $("approved-count").textContent = items.length;
+  $("week-hidden").hidden = !hidden;
+  $("week-hidden").textContent = L(`🔒 عناصر خطة الذكاء الاصطناعي المحفوظة (${hidden}) تظهر في باقة Plus أو Pro.`, `🔒 Saved AI plan items (${hidden}) are visible on Plus or Pro.`);
+  renderWeekSummary(items);
+  renderExport(items.length);
   box.innerHTML = "";
-  if (!approvedSchedule.length) {
-    box.innerHTML = `<p class="note">${t.emptyWeek}</p>`;
+  if (!items.length) {
+    box.innerHTML = `<p class="note">${isFree() ? L("لا يوجد نشاط بعد. أضف أول نشاط من النموذج أعلاه.", "Nothing yet. Add your first activity with the form above.") : t.emptyWeek}</p>`;
     return;
   }
-  approvedSchedule.forEach((item, idx) => {
+  items.forEach(item => {
     const div = document.createElement("div");
     div.className = "week-item";
     div.innerHTML = `
       <div>
-        <strong style="color:var(--head)">${item.title}</strong>
-        <div style="font-size:13.5px">${item.detail}</div>
-        ${item.tag ? `<div style="font-size:11.5px;color:var(--blue);font-weight:700;margin-top:2px">${item.tag}</div>` : ""}
+        <strong style="color:var(--head)">${TYPES[item.type].icon} ${esc(item.title)}</strong>
+        ${item.detail ? `<div style="font-size:13.5px">${esc(item.detail)}</div>` : ""}
+        ${item.tag ? `<div style="font-size:11.5px;color:var(--blue);font-weight:700;margin-top:2px">${esc(item.tag)}</div>` : ""}
+        <div class="when">
+          <select aria-label="${L("اليوم", "Day")}">${dayOptions(item.day)}</select>
+          <input type="time" aria-label="${L("الوقت", "Time")}" value="${esc(item.time)}">
+        </div>
+        ${item.source === "ai" ? partnerBlock(item) : ""}
       </div>
-      <button class="ghost mini">${t.remove}</button>
+      <button class="ghost mini" data-act="remove" type="button">${t.remove}</button>
     `;
-    div.querySelector("button").onclick = () => {
-      approvedSchedule.splice(idx, 1);
+    div.querySelector('[data-act="remove"]').onclick = () => {
+      approvedSchedule.splice(approvedSchedule.indexOf(item), 1);
       renderWeek();
     };
+    div.querySelector("select").onchange = (e) => { item.day = Number(e.target.value); renderWeek(); };
+    div.querySelector('input[type="time"]').onchange = (e) => { if (e.target.value) item.time = e.target.value; renderWeek(); };
+    bindUpgrades(div);
     box.appendChild(div);
   });
 }
 
 function updateApproveAllBtn() {
-  $("btn-approve-all").hidden = (pendingClasses.length + pendingNutrition.length) === 0;
+  $("btn-approve-all").hidden = isFree() || (pendingClasses.length + pendingNutrition.length) === 0;
 }
 
 $("btn-approve-all").onclick = () => {
-  pendingClasses.forEach(p => approvedSchedule.push({
-    title: p.title,
-    detail: `${p.detail} ${p.venue ? "(" + p.venue + ")" : ""}`,
-    tag: p.scheduleTime || p.venue || ""
-  }));
-  pendingNutrition.forEach(n => approvedSchedule.push({
-    title: n.title,
-    detail: n.detail,
-    tag: n.reference || ""
-  }));
+  if (isFree()) return;
+  pendingClasses.forEach(approveClass);
+  pendingNutrition.forEach(approveNutrition);
   pendingClasses = [];
   pendingNutrition = [];
   renderClasses();
@@ -1251,13 +1336,9 @@ function applyLanguage() {
   $("t-s4").textContent = t.s4;
   $("chat-input").placeholder = t.chatPlaceholder;
   $("btn-send").textContent = t.send;
-  applyExtra();
   populateDistricts();
-  renderBooks();
-  renderClasses();
-  renderNutrition();
+  applyExtra(); // also re-renders everything that depends on the tier
   renderDailyTimeline();
-  renderWeek();
 }
 
 $("btn-lang").onclick = () => {
@@ -1270,8 +1351,6 @@ document.querySelectorAll(".tier-card").forEach(card => {
     document.querySelectorAll(".tier-card").forEach(c => c.classList.remove("active"));
     card.classList.add("active");
     selectedTier = card.dataset.tier;
-    const prices = { Free: "Free · 0 SAR", Plus: "Plus · 39 SAR", Pro: "Pro · 119 SAR" };
-    $("active-tier-badge").textContent = prices[selectedTier];
   };
 });
 
@@ -1310,7 +1389,7 @@ function getSnapshot() {
 }
 
 function getActiveKnowledgeContext() {
-  const active = getBooks().filter(b => b.active);
+  const active = getBooks().filter(b => b.active && (isPro() || CORE_BOOK_IDS.includes(b.id)));
   if (!active.length) return "Standard clinical exercise and nutrition guidelines.";
   return active.map(b => `- [${b.title} by ${b.author}]: ${b.rule}`).join("\n");
 }
@@ -1365,15 +1444,10 @@ async function callAI(promptText, isJson = false) {
 }
 
 async function generateClassesOnly() {
-  if (isFree()) { showLock(); return; }
   const snap = getSnapshot();
   const targetLang = lang === "ar" ? "Arabic" : "English";
-  const btn = $("btn-only-classes");
-  btn.disabled = true;
 
-  const partnerNote = snap.tier === "Pro"
-    ? "Highlight Pro tier partner access (e.g., Fitness Time / Leejam, 1Pass, or local boutique studios)."
-    : "Mention standard membership or drop-in class availability.";
+  const partnerNote = "Where realistic, include at least one Fitness Time (Leejam) branch. Set 'partner' to \"Fitness Time\" or \"1Pass\" only when it applies to that venue, otherwise leave it empty. Do not promise discounts.";
 
   const localExamples = snap.city === "Eastern Province"
     ? "Eastern Province Saudi Arabia (Dhahran, Al Khobar, Dammam, Jubail, Al Ahsa) — e.g., Fitness Time branches in Dhahran/Khobar/Dammam, Gold's Gym, 9Round, F45 Khobar, Core, B_IT, NuYu, or walking tracks like Khobar Corniche, Dammam Waterfront, Dhahran Hills / KFUPM."
@@ -1385,15 +1459,18 @@ User district: ${snap.district} (Specific neighborhood: ${snap.neighborhood || "
 User goal: ${snap.goal}. Work hours: ${snap.workHours}. Preferences: ${snap.notes}.
 ${partnerNote}
 Respond strictly in ${targetLang}. Recommend 3 realistic fitness classes & training venues actually located in or very close to ${snap.district} ${snap.neighborhood} (${localExamples}).
+"day" is the weekday number of that session (0 = Sunday ... 6 = Saturday) and "time" is its start in 24-hour HH:MM.
 Return ONLY valid JSON:
 {
   "classes": [
     {
       "title": "Class name & style",
       "venue": "Exact gym/studio/track name & local neighborhood",
-      "scheduleTime": "Suggested days & time outside work hours",
+      "scheduleTime": "One suggested weekly day & time outside work hours",
+      "day": 0,
+      "time": "18:00",
       "detail": "Why this class fits their goal and local commute",
-      "partner": "${snap.tier === "Pro" ? "Takamul Pro Partner Benefit" : ""}"
+      "partner": ""
     }
   ]
 }`;
@@ -1403,25 +1480,20 @@ Return ONLY valid JSON:
     const parsed = JSON.parse(raw);
     pendingClasses = Array.isArray(parsed.classes) ? parsed.classes : [];
     renderClasses();
+    return true;
   } catch (err) {
     $("plan-error").textContent = "Classes Error: " + err.message;
     $("plan-error").hidden = false;
-  } finally {
-    btn.disabled = false;
+    return false;
   }
 }
 
 async function generateNutritionOnly() {
-  if (isFree()) { showLock(); return; }
   const snap = getSnapshot();
   const targetLang = lang === "ar" ? "Arabic" : "English";
   const kbContext = getActiveKnowledgeContext();
-  const btn = $("btn-only-nutrition");
-  btn.disabled = true;
 
-  const partnerNote = snap.tier === "Pro"
-    ? "Include proposed Saudi meal/recovery partner options (e.g., Calo, Right Bite, or local recovery spa) in 'partner'."
-    : "Keep 'partner' empty.";
+  const partnerNote = "For at least one meal item where a meal subscription is suitable, set 'partner' to \"Calo\". Otherwise leave 'partner' empty. Do not promise discounts.";
 
   const prompt = `You are Takamul Wellness's Evidence-Based Nutrition & Sleep Recovery Specialist in Saudi Arabia.
 User biometrics: Sleep ${snap.sleepHours}h, Steps ${snap.dailySteps}, Workouts/wk ${snap.workoutsPerWeek}, RHR ${snap.restingHeartRate} bpm, Goal: ${snap.goal}, Notes: ${snap.notes}.
@@ -1429,6 +1501,7 @@ TRUSTED MEDICAL KNOWLEDGE BASE (Cite these explicitly):
 ${kbContext}
 ${partnerNote}
 Respond strictly in ${targetLang}. Non-clinical wellness guidance only.
+For each item set "time" (24-hour HH:MM) to the best daily time for it.
 Return ONLY valid JSON:
 {
   "macros": {
@@ -1439,6 +1512,7 @@ Return ONLY valid JSON:
   "items": [
     {
       "type": "meal",
+      "time": "13:00",
       "title": "Specific nutrition action",
       "detail": "Practical meal/macro guidance tailored to Saudi routine",
       "reference": "Exact book/guideline title from the database",
@@ -1446,6 +1520,7 @@ Return ONLY valid JSON:
     },
     {
       "type": "meal",
+      "time": "13:00",
       "title": "Pre/Post workout fueling",
       "detail": "Concrete meal timing recommendation",
       "reference": "Exact book/guideline title from the database",
@@ -1453,6 +1528,7 @@ Return ONLY valid JSON:
     },
     {
       "type": "recovery",
+      "time": "22:00",
       "title": "Sleep & nervous system recovery",
       "detail": "Concrete bedtime/caffeine wind-down rule based on their ${snap.sleepHours}h sleep",
       "reference": "Exact book/guideline title from the database",
@@ -1467,9 +1543,9 @@ Return ONLY valid JSON:
     if (parsed.macros) {
       $("macro-bar").hidden = false;
       $("macro-bar").innerHTML = `
-        <div class="macro-box"><div class="macro-val">${parsed.macros.calories || "-"}</div><div class="macro-lbl">${lang === "ar" ? "السعرات المقترحة" : "Target Calories"}</div></div>
-        <div class="macro-box"><div class="macro-val">${parsed.macros.protein || "-"}</div><div class="macro-lbl">${lang === "ar" ? "البروتين اليومي" : "Daily Protein"}</div></div>
-        <div class="macro-box"><div class="macro-val">${parsed.macros.hydration || "-"}</div><div class="macro-lbl">${lang === "ar" ? "الترطيب والماء" : "Hydration"}</div></div>
+        <div class="macro-box"><div class="macro-val">${esc(parsed.macros.calories || "-")}</div><div class="macro-lbl">${lang === "ar" ? "السعرات المقترحة" : "Target Calories"}</div></div>
+        <div class="macro-box"><div class="macro-val">${esc(parsed.macros.protein || "-")}</div><div class="macro-lbl">${lang === "ar" ? "البروتين اليومي" : "Daily Protein"}</div></div>
+        <div class="macro-box"><div class="macro-val">${esc(parsed.macros.hydration || "-")}</div><div class="macro-lbl">${lang === "ar" ? "الترطيب والماء" : "Hydration"}</div></div>
       `;
     }
     pendingNutrition = (parsed.items || []).map(x => ({
@@ -1477,23 +1553,21 @@ Return ONLY valid JSON:
       title: x.title || "",
       detail: x.detail || "",
       reference: x.reference || "",
-      partner: x.partner || ""
+      partner: x.partner || "",
+      time: x.time || ""
     }));
     renderNutrition();
+    return true;
   } catch (err) {
     $("plan-error").textContent = "Nutrition Error: " + err.message;
     $("plan-error").hidden = false;
-  } finally {
-    btn.disabled = false;
+    return false;
   }
 }
 
 async function generateDailyScheduleOnly() {
-  if (isFree()) { showLock(); return; }
   const snap = getSnapshot();
   const targetLang = lang === "ar" ? "Arabic" : "English";
-  const btn = $("btn-regen-day");
-  btn.disabled = true;
 
   const prompt = `Build an hour-by-hour daily wellness schedule for a professional living in ${snap.city} - ${snap.district} (${snap.neighborhood || ""}).
 Wake time: ${snap.wakeTime}. Work hours: ${snap.workHours}. Goal: ${snap.goal}. Preferences: ${snap.notes}.
@@ -1510,38 +1584,27 @@ Include 7 to 8 realistic time blocks covering wake-up, breakfast, work + movemen
     const raw = await callAI(prompt, true);
     const parsed = JSON.parse(raw);
     if (parsed.summary) {
-      $("plan-summary").innerHTML = `<div class="summary-box">${parsed.summary}</div>`;
+      aiSummary = String(parsed.summary);
+      renderSummary();
     }
     dailySlots = Array.isArray(parsed.dailySchedule) ? parsed.dailySchedule : [];
     renderDailyTimeline();
+    return true;
   } catch (err) {
     $("plan-error").textContent = "Schedule Error: " + err.message;
     $("plan-error").hidden = false;
-  } finally {
-    btn.disabled = false;
+    return false;
   }
 }
 
-$("btn-generate").onclick = async () => {
-  if (isFree()) { showFreeSummary(); return; }
-  const t = i18n[lang];
-  $("plan-error").hidden = true;
-  $("btn-generate").disabled = true;
-  $("btn-generate").textContent = t.btnGenLoad;
-
-  await Promise.all([
-    generateClassesOnly(),
-    generateNutritionOnly(),
-    generateDailyScheduleOnly()
-  ]);
-
-  $("btn-generate").disabled = false;
-  $("btn-generate").textContent = t.btnGen;
+$("btn-generate").onclick = () => {
+  if (isFree()) { freeSummaryShown = true; renderSummary(); return; }
+  return runPlanUpdate([generateClassesOnly, generateNutritionOnly, generateDailyScheduleOnly]);
 };
 
-$("btn-only-classes").onclick = generateClassesOnly;
-$("btn-only-nutrition").onclick = generateNutritionOnly;
-$("btn-regen-day").onclick = generateDailyScheduleOnly;
+$("btn-only-classes").onclick = () => runPlanUpdate([generateClassesOnly]);
+$("btn-only-nutrition").onclick = () => runPlanUpdate([generateNutritionOnly]);
+$("btn-regen-day").onclick = () => runPlanUpdate([generateDailyScheduleOnly]);
 
 function appendMsg(role, text) {
   const div = document.createElement("div");
@@ -1553,7 +1616,7 @@ function appendMsg(role, text) {
 }
 
 async function sendChat(customText) {
-  if (isFree()) { appendMsg("ai", LOCK[lang]); return; }
+  if (isFree() || chatBusy || (isPlus() && !chatLeft())) { renderQuotas(); return; }
   const input = $("chat-input");
   const text = (customText || input.value).trim();
   if (!text) return;
@@ -1562,7 +1625,10 @@ async function sendChat(customText) {
   chatHistory.push({ role: "user", text });
 
   const bubble = appendMsg("ai", lang === "ar" ? "يراجع موقعك والمراجع العلمية..." : "Checking local venues & references...");
-  $("btn-send").disabled = true;
+  const charged = isPlus();
+  chatBusy = true;
+  if (charged) addUsage("chat", 1);
+  renderQuotas();
 
   const snap = getSnapshot();
   const kbContext = getActiveKnowledgeContext();
@@ -1570,7 +1636,7 @@ async function sendChat(customText) {
   const prompt = `You are Takamul Wellness's AI Coach in Saudi Arabia.
 User location: ${snap.city} - ${snap.district} (${snap.neighborhood || ""}).
 User snapshot: ${JSON.stringify(snap)}.
-Approved items: ${JSON.stringify(approvedSchedule)}.
+Approved items: ${JSON.stringify(visibleWeek())}.
 TRUSTED MEDICAL KNOWLEDGE BASE:
 ${kbContext}
 
@@ -1584,8 +1650,10 @@ User question: ${text}`;
     chatHistory.push({ role: "ai", text: reply });
   } catch (err) {
     bubble.textContent = "Error: " + err.message;
+    if (charged) addUsage("chat", -1); // failed requests are not counted
   } finally {
-    $("btn-send").disabled = false;
+    chatBusy = false;
+    renderQuotas();
   }
 }
 
@@ -1597,9 +1665,13 @@ document.querySelectorAll(".chip").forEach(chip => {
   chip.onclick = () => sendChat(chip.dataset.q);
 });
 
-$("btn-add-book").onclick = () => $("book-modal").classList.add("open");
+$("btn-add-book").onclick = () => {
+  if (!isPro()) { lockBox($("refs-lock"), L("إضافة مراجع وكتب مخصصة متاحة في باقة Pro.", "Custom books and references are available in Pro."), "Pro"); return; }
+  $("book-modal").classList.add("open");
+};
 $("close-book").onclick = () => $("book-modal").classList.remove("open");
 $("save-book").onclick = () => {
+  if (!isPro()) return;
   const title = $("book-title").value.trim();
   const author = $("book-author").value.trim() || "Verified Medical Reference";
   const rule = $("book-rule").value.trim();
@@ -1626,6 +1698,7 @@ function showPage(p, push) {
   if (!PAGES.includes(p)) p = "profile";
   document.querySelectorAll("[data-page]").forEach(el => el.classList.toggle("page-hidden", el.dataset.page !== p));
   document.querySelectorAll(".tab").forEach(b => { const on = b.dataset.go === p; b.classList.toggle("active", on); b.setAttribute("aria-current", on ? "page" : "false"); });
+  $("tier-switch").hidden = p === "profile";
   if (push !== false) history.replaceState(null, "", "#" + p);
   window.scrollTo({ top: 0 });
 }
@@ -1638,10 +1711,10 @@ const EN = {
   text: {
     "#tab-profile-t": "Profile", "#tab-plan-t": "My plan", "#tab-week-t": "My week", "#tab-coach-t": "Coach", "#tab-refs-t": "References",
     "#go-profile": "Edit my details", "#t-s4 + .badge-blue": "Reference-guided",
-    "#tier-free-n": "Free", "#tier-free-p": "0 SAR / month", "#tier-free-d": "Basic daily routine tracking with manual entry of your health numbers.",
-    "#tier-plus-n": "Plus", "#tier-plus-p": "39 SAR / month", "#tier-plus-d": "AI coaching for classes and nutrition, with your approval for every change.",
-    "#tier-pro-n": "Pro", "#tier-pro-p": "119 SAR / month", "#tier-pro-d": "Everything in Plus, plus proposed access to partner gym classes (Fitness Time / 1Pass) and meals (Calo).",
-    "#book-modal h2": "Add a trusted reference", "label[for=book-title]": "Book or guideline title", "label[for=book-author]": "Author / organization",
+    "#tier-free-n": "Free", "#tier-free-p": "0 SAR / month", "#tier-free-d": "Manual activity tracking and a basic weekly summary. No AI.",
+    "#tier-plus-n": "Plus", "#tier-plus-p": "39 SAR / month", "#tier-plus-d": "AI plan (3 updates a week) and AI Coach (5 messages a day), with your approval for every change.",
+    "#tier-pro-n": "Pro", "#tier-pro-p": "119 SAR / month", "#tier-pro-d": "Unlimited updates and chats, proposed partner offers (Fitness Time / 1Pass / Calo), custom references and calendar export.",
+    "#btn-reset": "↺ Reset demo", "#book-modal h2": "Add a trusted reference", "label[for=book-title]": "Book or guideline title", "label[for=book-author]": "Author / organization",
     "label[for=book-rule]": "Key rules the AI should follow from it", "#save-book": "Add to knowledge base", "#close-book": "Cancel"
   },
   ph: {
@@ -1676,14 +1749,6 @@ const LOCK = {
   en: "The Free plan covers basic tracking and manual entry only. AI classes, nutrition, daily schedule and the coach are available in Plus or Pro, which you can pick on the Profile page."
 };
 function isFree() { return selectedTier === "Free"; }
-function showLock() {
-  const e = $("plan-error"); e.hidden = false; e.textContent = "";
-  e.appendChild(document.createTextNode(LOCK[lang] + " "));
-  const b = document.createElement("button"); b.className = "sagebtn mini"; b.type = "button";
-  b.textContent = lang === "ar" ? "الترقية إلى Plus" : "Upgrade to Plus";
-  b.onclick = () => { document.querySelector('.tier-card[data-tier="Plus"]').click(); showPage("profile"); };
-  e.appendChild(b);
-}
 function showFreeSummary() {
   const ar = lang === "ar", g = id => ($(id).value || "").trim();
   const rows = [
@@ -1702,16 +1767,324 @@ function showFreeSummary() {
   });
   const n = document.createElement("div"); n.className = "note"; n.textContent = ar ? "معلومات عامة وليست نصيحة طبية." : "General information, not medical advice."; box.appendChild(n);
   const p = $("plan-summary"); p.textContent = ""; p.appendChild(box);
-  showLock();
+}
+/* ===== Tiers: Free / Plus / Pro ===== */
+const LIMITS = { planPerWeek: 3, chatPerDay: 5 };
+const PARTNERS = [
+  { id: "ft", code: "FT20", icon: "🏋️", name: "Fitness Time", match: /fitness\s*time|leejam|فتنس\s*تايم|وقت اللياقة|لجام/i,
+    ar: "دخول الأندية وحجز الحصص", en: "Gym entry and class booking" },
+  { id: "onepass", code: "1P20", icon: "🎟️", name: "1Pass", match: /\b1\s*pass\b|ون\s*باس/i,
+    ar: "تذكرة موحدة لعدة أندية", en: "One pass across multiple gyms" },
+  { id: "calo", code: "CALO20", icon: "🥗", name: "Calo", match: /\bcalo\b|كالو/i,
+    ar: "اشتراك وجبات صحية", en: "Healthy meal subscription" }
+];
+const CORE_BOOK_IDS = DEFAULT_BOOKS.map(b => b.id);
+const DAYS = { ar: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] };
+const TYPES = {
+  workout: { icon: "🏋️", ar: "تمرين", en: "Workout", time: "18:00", mins: 60 },
+  meal: { icon: "🥗", ar: "وجبة", en: "Meal", time: "13:00", mins: 30 },
+  recovery: { icon: "🛌", ar: "نوم واستشفاء", en: "Sleep & recovery", time: "22:00", mins: 30 },
+  other: { icon: "📌", ar: "نشاط آخر", en: "Other", time: "17:00", mins: 30 }
+};
+let planBusy = false, chatBusy = false;
+let aiSummary = "", freeSummaryShown = false;
+
+const L = (ar, en) => lang === "ar" ? ar : en;
+const isPlus = () => selectedTier === "Plus";
+const isPro = () => selectedTier === "Pro";
+
+function setTier(tier) { document.querySelector(`.tier-card[data-tier="${tier}"]`).click(); }
+
+/* ---- usage counters (weekly plan updates, daily coach messages) ---- */
+function dateKey(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function getUsage() {
+  const now = new Date();
+  const day = dateKey(now);
+  const week = dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay())); // week starts Sunday
+  const u = store.get("takamul_usage", {}) || {};
+  return {
+    week, day,
+    plan: u.week === week ? (u.plan || 0) : 0,
+    chat: u.day === day ? (u.chat || 0) : 0
+  };
+}
+function addUsage(key, n) {
+  const u = getUsage();
+  u[key] = Math.max(0, u[key] + n);
+  store.set("takamul_usage", u);
+  renderQuotas();
+}
+const planLeft = () => Math.max(0, LIMITS.planPerWeek - getUsage().plan);
+const chatLeft = () => Math.max(0, LIMITS.chatPerDay - getUsage().chat);
+
+/* ---- locked-feature box with an upgrade button ---- */
+function lockBox(el, message, tier) {
+  el.textContent = "";
+  const p = document.createElement("span"); p.textContent = "🔒 " + message + " ";
+  const b = document.createElement("button"); b.type = "button"; b.className = "goldbtn mini";
+  b.textContent = L("الترقية إلى " + tier, "Upgrade to " + tier);
+  b.onclick = () => setTier(tier);
+  el.append(p, b);
+  el.hidden = false;
+}
+
+/* ---- one "plan update" = one click on any generate button ---- */
+async function runPlanUpdate(tasks) {
+  if (isFree() || planBusy) return;
+  $("plan-error").hidden = true;
+  const charged = isPlus();
+  if (charged && !planLeft()) {
+    lockBox($("plan-error"), L("استخدمت تحديثاتك الثلاثة لهذا الأسبوع. باقة Pro تعطيك تحديثات غير محدودة.", "You have used all 3 plan updates this week. Pro gives unlimited updates."), "Pro");
+    showPage("plan");
+    return;
+  }
+  planBusy = true;
+  if (charged) addUsage("plan", 1);
+  renderQuotas();
+  let ok = false;
+  try {
+    const results = await Promise.all(tasks.map(fn => fn()));
+    ok = results.some(Boolean);
+  } finally {
+    planBusy = false;
+    if (charged && !ok) addUsage("plan", -1); // failed requests are not counted
+    renderQuotas();
+  }
+}
+
+/* ---- partner offers (demo only) ---- */
+function partnersIn(item) {
+  const text = [item.partner, item.venue, item.title, item.detail].filter(Boolean).join(" ");
+  return PARTNERS.filter(p => p.match.test(text));
+}
+function demoCode(p) {
+  const codes = store.get("takamul_codes", {}) || {};
+  if (!codes[p.id]) {
+    codes[p.id] = `DEMO-${p.code}-${Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, "X")}`;
+    store.set("takamul_codes", codes);
+  }
+  return codes[p.id];
+}
+function lockedStrip() {
+  return `<button type="button" class="partner-lock" data-upgrade="Pro">🔒 ${L("خصم 20% وكود دخول الشركاء متاح في باقة Pro", "20% off and partner access code available in Pro")} <small>${L("(عرض تجريبي مقترح)", "(proposed demo offer)")}</small></button>`;
+}
+function partnerBlock(item) {
+  if (isFree()) return "";
+  const found = partnersIn(item);
+  if (!found.length) return "";
+  const tags = found.map(p => `<span class="partner-tag">🤝 ${p.name}</span>`).join(" ");
+  if (!isPro()) return `<div>${tags}</div>${lockedStrip()}`;
+  return `<div>${tags}</div>` + found.map(p => `<div class="partner-open">🎁 ${L("خصم 20% تجريبي", "Demo 20% off")} · <code dir="ltr">${demoCode(p)}</code></div>`).join("");
+}
+function bindUpgrades(root) { root.querySelectorAll("[data-upgrade]").forEach(b => b.onclick = () => setTier(b.dataset.upgrade)); }
+function renderPartners() {
+  const card = $("partners-card");
+  card.hidden = isFree();
+  const box = $("partners-list");
+  box.innerHTML = "";
+  if (isFree()) return;
+  $("t-partners").textContent = L("🤝 عروض وأكواد الشركاء", "🤝 Partner offers & codes");
+  $("partners-badge").textContent = isPro() ? L("مفتوحة · Pro", "Unlocked · Pro") : L("🔒 متاح في Pro", "🔒 In Pro");
+  $("t-partners-note").textContent = L("عروض مقترحة لأغراض العرض التجريبي: لا توجد حالياً شراكة أو خصم فعلي مع هذه الجهات، والأكواد غير صالحة للاستخدام.", "Proposed offers for demonstration: there is no actual partnership or discount with these companies yet, and the codes are not redeemable.");
+  const bookings = store.get("takamul_bookings", {}) || {};
+  PARTNERS.forEach(p => {
+    const div = document.createElement("div");
+    div.className = "partner-card" + (isPro() ? " open" : "");
+    div.innerHTML = `<div class="item-title">${p.icon} ${p.name}</div><p class="item-detail">${L(p.ar, p.en)}</p>` + (isPro()
+      ? `<div class="partner-open">🎁 ${L("خصم 20% تجريبي", "Demo 20% off")} · <code dir="ltr">${demoCode(p)}</code></div>
+         <button type="button" class="goldbtn mini" data-book ${bookings[p.id] ? "disabled" : ""}>${bookings[p.id] ? L("✓ سُجل حجز تجريبي", "✓ Demo booking saved") : L("حجز تجريبي", "Demo booking")}</button>`
+      : lockedStrip());
+    const book = div.querySelector("[data-book]");
+    if (book) book.onclick = () => { bookings[p.id] = true; store.set("takamul_bookings", bookings); renderPartners(); };
+    bindUpgrades(div);
+    box.appendChild(div);
+  });
+}
+
+/* ---- weekly schedule: items, manual tracking, summary, calendar export ---- */
+function toWeekItem(src, type, index) {
+  const day = Number.isInteger(src.day) && src.day >= -1 && src.day <= 6 ? src.day : (type === "workout" ? [0, 2, 4][index % 3] : -1);
+  const time = /^([01]\d|2[0-3]):[0-5]\d$/.test(src.time || "") ? src.time : TYPES[type].time;
+  return { source: "ai", type, day, time, title: src.title || "" };
+}
+function approveClass(p, i) {
+  approvedSchedule.push({ ...toWeekItem(p, "workout", i), detail: `${p.detail || ""} ${p.venue ? "(" + p.venue + ")" : ""}`, tag: p.scheduleTime || p.venue || "", venue: p.venue || "", partner: p.partner || "" });
+}
+function approveNutrition(n, i) {
+  approvedSchedule.push({ ...toWeekItem(n, n.type === "recovery" ? "recovery" : "meal", i), detail: n.detail || "", tag: n.reference || "", partner: n.partner || "" });
+}
+const visibleWeek = () => isFree() ? approvedSchedule.filter(x => x.source === "manual") : approvedSchedule;
+
+function renderWeekSummary(items) {
+  const count = k => items.filter(x => x.type === k).length;
+  const days = items.some(x => x.day === -1) ? 7 : new Set(items.map(x => x.day)).size;
+  $("week-summary").innerHTML = `
+    <strong>${L("ملخصك الأسبوعي", "Your weekly summary")}</strong>
+    <div class="sum-grid">
+      ${["workout", "meal", "recovery", "other"].map(k => `<div><b>${count(k)}</b><span>${TYPES[k].icon} ${TYPES[k][lang]}</span></div>`).join("")}
+    </div>
+    <div class="note" style="margin-top:6px">${L(`أيام فيها نشاط مجدول: ${days} من 7`, `Days with something scheduled: ${days} of 7`)}</div>`;
+}
+
+function renderManualForm() {
+  $("t-manual").textContent = L("➕ إضافة نشاط يدوي", "➕ Add an activity manually");
+  $("l-m-title").textContent = L("اسم النشاط", "Activity");
+  $("l-m-type").textContent = L("النوع", "Type");
+  $("l-m-day").textContent = L("اليوم", "Day");
+  $("l-m-time").textContent = L("الوقت", "Time");
+  $("m-title").placeholder = L("مثال: مشي 30 دقيقة", "e.g. 30-minute walk");
+  $("m-add").textContent = L("إضافة للجدول", "Add to my week");
+  const type = $("m-type").value || "workout";
+  const day = $("m-day").value || String(new Date().getDay());
+  $("m-type").innerHTML = Object.entries(TYPES).map(([k, v]) => `<option value="${k}">${v[lang]}</option>`).join("");
+  $("m-day").innerHTML = dayOptions();
+  $("m-type").value = type;
+  $("m-day").value = day;
+}
+function dayOptions(selected) {
+  return [[-1, L("كل يوم", "Every day")], ...DAYS[lang].map((n, i) => [i, n])]
+    .map(([v, n]) => `<option value="${v}" ${v === selected ? "selected" : ""}>${n}</option>`).join("");
+}
+function addManual() {
+  const title = $("m-title").value.trim();
+  if (!title) { $("m-title").focus(); return; }
+  const type = $("m-type").value;
+  approvedSchedule.push({ source: "manual", type, title, detail: "", tag: "", day: Number($("m-day").value), time: $("m-time").value || TYPES[type].time });
+  $("m-title").value = "";
+  renderWeek();
+}
+
+function icsEscape(s) { return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+function icsFold(line) { // max 75 bytes per line, never splitting a character
+  const enc = new TextEncoder();
+  let out = "", size = 0;
+  for (const ch of line) {
+    const n = enc.encode(ch).length;
+    if (size + n > 74) { out += "\r\n "; size = 1; }
+    out += ch; size += n;
+  }
+  return out;
+}
+function buildICS(items, now = new Date()) {
+  const pad = n => String(n).padStart(2, "0");
+  const local = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Takamul Wellness//Prototype//AR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  items.forEach((item, i) => {
+    const [h, m] = item.time.split(":").map(Number);
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m);
+    if (item.day >= 0) start.setDate(start.getDate() + ((item.day - start.getDay() + 7) % 7));
+    if (start <= now) start.setDate(start.getDate() + (item.day >= 0 ? 7 : 1));
+    const end = new Date(start.getTime() + TYPES[item.type].mins * 60000);
+    lines.push("BEGIN:VEVENT", `UID:takamul-${now.getTime()}-${i}@takamul.example`, `DTSTAMP:${stamp}`, `DTSTART:${local(start)}`, `DTEND:${local(end)}`);
+    if (item.day === -1) lines.push("RRULE:FREQ=DAILY;COUNT=7");
+    lines.push(`SUMMARY:${icsEscape(TYPES[item.type].icon + " " + item.title)}`, `DESCRIPTION:${icsEscape([item.detail, item.tag].filter(Boolean).join("\n"))}`);
+    if (item.venue) lines.push(`LOCATION:${icsEscape(item.venue)}`);
+    lines.push("END:VEVENT");
+  });
+  lines.push("END:VCALENDAR");
+  return lines.map(icsFold).join("\r\n") + "\r\n";
+}
+function exportICS() {
+  if (!isPro() || !approvedSchedule.length) return;
+  const url = URL.createObjectURL(new Blob([buildICS(approvedSchedule)], { type: "text/calendar;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "takamul-week.ics";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  $("ics-note").textContent = L("تم تنزيل ملف takamul-week.ics. افتحه من جوالك وأضف الأحداث إلى التقويم.", "Downloaded takamul-week.ics. Open it on your phone and add the events to your calendar.");
+}
+function renderExport(count) {
+  const btn = $("btn-ics"), note = $("ics-note");
+  if (isPro()) {
+    btn.className = "goldbtn mini";
+    btn.textContent = L("📅 تصدير لتقويم الجوال (.ics)", "📅 Export to phone calendar (.ics)");
+    btn.disabled = !count;
+    note.textContent = count ? L("يشمل الأيام والأوقات الظاهرة أعلاه، وتقدر تعدلها قبل التصدير.", "Uses the days and times shown above; edit them before exporting.") : L("أضف نشاطاً واحداً على الأقل لتفعيل التصدير.", "Add at least one activity to enable export.");
+  } else {
+    btn.className = "ghost mini";
+    btn.textContent = L("🔒 تصدير لتقويم الجوال (متاح في Pro)", "🔒 Export to phone calendar (Pro)");
+    btn.disabled = false;
+    note.textContent = L("باقتك تعرض الجدول داخل الموقع.", "Your plan shows the schedule inside the site.");
+  }
+}
+
+/* ---- counters, coach state, and everything that depends on the tier ---- */
+function renderQuotas() {
+  const left = planLeft(), c = chatLeft();
+  const planText = isFree() ? "" : isPro()
+    ? L("∞ تحديثات غير محدودة · ⚡ أولوية سرعة الاستجابة", "∞ Unlimited updates · ⚡ Priority response")
+    : L(`التحديثات المتبقية هذا الأسبوع: ${left}/${LIMITS.planPerWeek}`, `Plan updates left this week: ${left}/${LIMITS.planPerWeek}`);
+  document.querySelectorAll(".plan-quota").forEach(el => {
+    el.hidden = isFree(); el.textContent = planText;
+    el.classList.toggle("pro", isPro()); el.classList.toggle("empty", isPlus() && !left);
+  });
+  ["btn-only-classes", "btn-only-nutrition", "btn-regen-day"].forEach(id => $(id).disabled = planBusy);
+  $("btn-generate").disabled = planBusy;
+  $("btn-generate").textContent = planBusy ? i18n[lang].btnGenLoad : isFree() ? L("عرض ملخص بياناتي", "Show my basic summary") : i18n[lang].btnGen;
+
+  const q = $("chat-quota");
+  q.hidden = isFree(); q.classList.toggle("pro", isPro()); q.classList.toggle("empty", isPlus() && !c);
+  q.textContent = isPro() ? L("∞ محادثات غير محدودة", "∞ Unlimited chats") : L(`المتبقي اليوم: ${c}/${LIMITS.chatPerDay} رسائل`, `Left today: ${c}/${LIMITS.chatPerDay} messages`);
+  const out = isPlus() && !c;
+  $("chat-input").disabled = out;
+  $("btn-send").disabled = chatBusy || out;
+  document.querySelectorAll(".chip").forEach(chip => chip.disabled = chatBusy || out);
+  if (out) lockBox($("chat-limit"), L("انتهت رسائلك لهذا اليوم. باقة Pro تعطيك محادثات غير محدودة.", "No messages left today. Pro gives unlimited chats."), "Pro");
+  else $("chat-limit").hidden = true;
+}
+function renderSummary() {
+  const box = $("plan-summary");
+  box.textContent = "";
+  if (isFree()) { if (freeSummaryShown) showFreeSummary(); return; }
+  if (aiSummary) { const d = document.createElement("div"); d.className = "summary-box"; d.textContent = aiSummary; box.appendChild(d); }
 }
 function refreshTierUI() {
-  const free = isFree(), fn = $("free-note");
-  fn.hidden = !free;
-  fn.textContent = lang === "ar" ? "الباقة الأساسية: تتبع الروتين وإدخال المؤشرات يدوياً مع ملخص بسيط لبياناتك. الحصص والتغذية والجدول والمدرب الذكي تحتاج باقة Plus أو Pro." : "Free plan: basic routine tracking and manual entry with a simple summary of your numbers. AI classes, nutrition, daily schedule and coach need Plus or Pro.";
-  $("btn-generate").textContent = free ? (lang === "ar" ? "عرض ملخص بياناتي" : "Show my basic summary") : i18n[lang].btnGen;
+  const free = isFree();
+  $("free-note").hidden = !free;
+  $("free-note").textContent = L("الباقة الأساسية: تتبع يدوي لنشاطك من تبويب «جدولي» مع ملخص أسبوعي وملخص لبياناتك، بدون ذكاء اصطناعي.", "Free plan: track activities manually in “My week”, with a weekly summary and a summary of your numbers. No AI.");
+  $("active-tier-badge").textContent = { Free: "Free · 0 SAR", Plus: "Plus · 39 SAR", Pro: "Pro · 119 SAR" }[selectedTier];
+  document.querySelectorAll("#tier-switch button").forEach(b => b.classList.toggle("active", b.dataset.t === selectedTier));
+  $("t-switch").textContent = L("باقتك:", "Your plan:");
+
+  document.querySelectorAll("[data-ai]").forEach(el => el.hidden = free);
+  $("plan-error").hidden = true;
+  if (free) {
+    lockBox($("plan-lock"), L("توليد الخطة بالذكاء الاصطناعي (الحصص والتغذية والجدول اليومي) يبدأ من باقة Plus.", "AI plan generation (classes, nutrition and daily schedule) starts with Plus."), "Plus");
+    lockBox($("coach-lock"), L("مدرب تكامل الذكي مقفل في الباقة الأساسية. باقة Plus تعطيك 5 رسائل يومياً.", "The AI Coach is locked on Free. Plus includes 5 messages a day."), "Plus");
+  } else { $("plan-lock").hidden = true; $("coach-lock").hidden = true; }
+  $("coach-body").hidden = free;
+
+  $("btn-add-book").textContent = isPro() ? i18n[lang].addBook : L("🔒 إضافة مرجع (Pro)", "🔒 Add reference (Pro)");
+  $("refs-lock").hidden = true;
+  if (!isPro()) $("book-modal").classList.remove("open");
+  $("refs-mode").textContent = isPro() ? L("Pro: أضف مراجعك وكتبك الخاصة وفعّل ما تريد منها.", "Pro: add your own books and guidelines and toggle any of them.")
+    : isPlus() ? L("Plus: تقدر تفعّل أو تعطّل الكتب الأربعة الأساسية. إضافة مراجع مخصصة متاحة في Pro.", "Plus: toggle the four core books. Custom references are in Pro.")
+    : L("الباقة الأساسية: قراءة فقط.", "Free: read only.");
+
+  renderQuotas(); renderSummary(); renderPartners(); renderBooks(); renderClasses(); renderNutrition(); renderManualForm(); renderWeek();
 }
+
+function resetDemo() {
+  if (!confirm(L("إعادة ضبط العدادات والجدول والأكواد والمراجع المضافة؟", "Reset counters, schedule, codes and added references?"))) return;
+  ["takamul_usage", "takamul_week", "takamul_codes", "takamul_bookings", "takamul_trusted_books"].forEach(store.del);
+  approvedSchedule = []; pendingClasses = []; pendingNutrition = []; dailySlots = []; aiSummary = ""; freeSummaryShown = false;
+  $("macro-bar").hidden = true; $("macro-bar").innerHTML = ""; $("ics-note").textContent = "";
+  renderDailyTimeline(); setTier("Plus"); showPage("profile");
+}
+
 document.querySelectorAll(".tier-card").forEach(c => c.addEventListener("click", refreshTierUI));
 $("btn-key").addEventListener("click", () => { askKey(); });
+document.querySelectorAll("#tier-switch button").forEach(b => b.onclick = () => setTier(b.dataset.t));
+$("m-add").onclick = addManual;
+$("m-title").addEventListener("keydown", (e) => { if (e.key === "Enter") addManual(); });
+$("m-type").onchange = (e) => { $("m-time").value = TYPES[e.target.value].time; };
+$("btn-ics").onclick = () => {
+  if (isPro()) { exportICS(); return; }
+  lockBox($("ics-note"), L("تصدير الجدول لتقويم الجوال متاح في باقة Pro.", "Calendar export is available in Pro."), "Pro");
+};
+$("btn-reset").onclick = resetDemo;
+approvedSchedule = (store.get("takamul_week", []) || []).filter(x => x && TYPES[x.type] && typeof x.time === "string");
 showPage(location.hash.slice(1), false);
 applyLanguage();
 appendMsg("ai", i18n[lang].welcomeChat);
