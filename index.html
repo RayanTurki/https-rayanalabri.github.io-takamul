@@ -812,7 +812,10 @@ html[dir="ltr"] .summary-box {
 </div>
 
 <script>
-// No key is stored in this file. Each device pastes its own Gemini key once (saved in this browser only).
+// ضع رابط الـ Cloudflare Worker هنا ليفتح الذكاء الاصطناعي لكل الزوار تلقائياً بدون الحاجة لأي مفتاح:
+const PROXY_URL = "https://takamul-ai.YOUR-SUBDOMAIN.workers.dev";
+const HAS_PUBLIC_PROXY = PROXY_URL && !PROXY_URL.includes("YOUR-SUBDOMAIN");
+
 let API_KEY = "";
 try { API_KEY = localStorage.getItem("takamul_key") || ""; } catch (e) {}
 function askKey() {
@@ -821,7 +824,7 @@ function askKey() {
   API_KEY = k.trim(); try { localStorage.setItem("takamul_key", API_KEY); } catch (e) {}
   return true;
 }
-const MODELS = ["gemini-3.8-flash", "gemini-3-flash-preview", "gemini-2.5-flash", "gemini-2.0-flash"];
+const MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-3-flash-preview"];
 
 let lang = "ar";
 let selectedTier = "Plus";
@@ -1319,6 +1322,25 @@ function cleanJsonString(str) {
 
 async function callAI(promptText, isJson = false) {
   if (isFree()) throw new Error(LOCK[lang]);
+
+  if (HAS_PUBLIC_PROXY) {
+    try {
+      const res = await fetch(PROXY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: promptText, isJson })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "HTTP " + res.status);
+      setAiStatus(true);
+      const raw = data.text || "";
+      return isJson ? cleanJsonString(raw) : raw;
+    } catch (e) {
+      setAiStatus(false, lang === "ar" ? "تعذر الاتصال بالخادم" : "Proxy error");
+      throw new Error(e.message || "Failed to connect to AI server");
+    }
+  }
+
   if (!API_KEY && !askKey()) throw new Error(lang === "ar" ? "أدخل مفتاح Gemini أولاً (زر 🔑 أعلى الصفحة)." : "Enter a Gemini API key first (🔑 button at the top).");
   const body = { contents: [{ role: "user", parts: [{ text: promptText }] }], generationConfig: { temperature: 0.7 } };
   if (isJson) body.generationConfig.responseMimeType = "application/json";
@@ -1705,6 +1727,11 @@ appendMsg("ai", i18n[lang].welcomeChat);
 </style>
 <script>
 (function () {
+  if (typeof HAS_PUBLIC_PROXY !== "undefined" && HAS_PUBLIC_PROXY) {
+    var kBtn = document.getElementById("btn-key");
+    if (kBtn) kBtn.style.display = "none";
+    return;
+  }
   var bar = document.createElement("div");
   bar.id = "key-bar";
   bar.innerHTML =
